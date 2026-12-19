@@ -51,7 +51,7 @@ At each order, first prove the hole assertion, then edge protection,
 then singleton and empty-clique protection. The edge step uses the
 hole assertion at the current order. Strong induction completes the proof.
 
-- Shared tools: deletion witnesses, domination by induced paths,
+- Supporting tools include deletion witnesses, domination by induced paths,
   contact convexity, even bridges, gate activation and restoration.
 - Hole step: see below. An exterior clique join, then two adjacent
   markers, give a smaller graph whose pivot leads to strict hat descent.
@@ -104,11 +104,13 @@ that no vertex of `M` is bisimplicial in `G`.
    vertices outside the antineighbourhood of `pa`, so that the
    antineighbourhood of `pa` becomes exactly `T`. The restriction is still
    strictly smaller than `G`, so smaller-order protection applies. It
-   gives a vertex of `T` bisimplicial in the restriction, and restoration
-   anchored at `f` makes it bisimplicial in `J`. Every hat neighbour of a
-   vertex of `T` is a hat neighbour of `f`, while `y` sees `f` but no
-   vertex of `T`. The new vertex therefore has strictly fewer hat
-   neighbours than `f`, a contradiction
+   gives a vertex `v` of `T` bisimplicial in the restriction. If `v` sees
+   `f`, restoration anchored at `f` makes `v` bisimplicial in `J`. Otherwise
+   the boundary argument shows that the restriction retains every
+   neighbour of `v` in `J`, so bisimpliciality lifts directly.
+   Every hat neighbour of a vertex of `T` is a hat neighbour of `f`,
+   while `y` sees `f` but no vertex of `T`. Thus `v` has strictly fewer
+   hat neighbours than `f`, a contradiction
    ([Finish](EvenHoleFreeGraphs/Hole/Finish.lean)).
 
 ### Edge step
@@ -153,8 +155,13 @@ smaller graph's two-clique cover to the original neighbours therefore
 shows that the witness is bisimplicial in `G`, a contradiction. Hence the
 side at `x` is a clique, and by symmetry so is the side at `y`.
 
-It remains to show that the common attachments form a clique, then use a
-maximal unoriented support, a clique separator and parity-preserving
+Next, show that the common attachments form a clique. Among those with
+no neighbour on either exclusive side, choose `c` with inclusion-maximal
+support. In `G − c`, smaller-order protection of `xy` gives a bisimplicial
+vertex `m` in `M`. It must see `c` in `G`, since otherwise it would remain
+bisimplicial in `G`. Thus `m` lies in the support of `c`
+([NeutralSplit](EvenHoleFreeGraphs/Edge/NeutralSplit.lean)).
+Use `c` and `m` to construct a clique separator, then apply parity-preserving
 shortening. The final smaller-order witness again lifts to `G`
 ([Finish](EvenHoleFreeGraphs/Edge/Finish.lean)).
 
