@@ -6,7 +6,7 @@ complete declaration inventories and root memberships; no Lean proof modules
 are modified.
 
 Method: a generated Lean file in a temporary directory imports every module
-under EvenHoleFreeGraphs/, appends scripts/dependency_graph.lean and runs it
+under EvenHoleFreeGraphs/, appends scripts/dependency_graph.lean.in and runs it
 on the requested roots. The kernel records are read back, so proof bodies are
 included. Each dependency edge is "value" (proof body), "type", or
 "structural".
@@ -287,7 +287,7 @@ def main() -> None:
         raw = args.raw.read_text()
     else:
         # Legacy import mode is deliberate; do not add a module header.
-        body = (repo / "scripts/dependency_graph.lean").read_text()
+        body = (repo / "scripts/dependency_graph.lean.in").read_text()
         names = ", ".join(chr(96) * 2 + n for n in sorted(set(roots.values())))
         source = "\n".join(f"import {m}" for m in modules) + "\n" + body
         source += f"\nset_option maxHeartbeats 0\nrun_cmd DependencyAudit.emit #[{names}]\n"

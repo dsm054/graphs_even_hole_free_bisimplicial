@@ -2,6 +2,7 @@ import Lean
 
 /-!
 Kernel declaration dependency exporter, used by audit_dependencies.py.
+This is a template, not a standalone Lean file, hence the .lean.in suffix.
 The driver prepends imports of every requested project module and appends
 a run_cmd invocation. Do not add a module header: Lean 4.35's legacy
 (non-module) import mode retains transitive private proof bodies.

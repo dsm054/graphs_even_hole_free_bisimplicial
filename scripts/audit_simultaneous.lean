@@ -1,3 +1,5 @@
+module
+
 import Solution
 import EvenHoleFreeGraphs.Boundary
 
