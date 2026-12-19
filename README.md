@@ -53,18 +53,110 @@ hole assertion at the current order. Strong induction completes the proof.
 
 - Shared tools: deletion witnesses, domination by induced paths,
   contact convexity, even bridges, gate activation and restoration.
-- Hole step: classify attachments, complete the exterior with two
-  adjacent markers and select a bisimplicial pivot minimizing its hat
-  neighbours, then its closed neighbourhood. The boundary and
-  restoration arguments force strict hat descent, a contradiction.
-- Edge step: use dominating exclusive connectors and support geometry.
-  If an exclusive side is not a clique, a complete residual boundary
-  enables protector replacement. Otherwise establish the common-attachment
-  clique, then use a maximal unoriented support, clique separator and
-  parity-preserving shortening. Both reductions restore bisimpliciality
-  in the original graph.
+- Hole step: see below. An exterior clique join, then two adjacent
+  markers, give a smaller graph whose pivot leads to strict hat descent.
+- Edge step: see below. Two separate reductions show that the exclusive
+  sides are cliques; a clique separator argument then finishes.
 - Assembly: derive singleton and empty protection and discharge the
   smaller-order hypothesis by strong induction.
+
+### Hole step
+
+Let `H` be the protecting hole and `M` its antineighbourhood, and suppose
+that no vertex of `M` is bisimplicial in `G`.
+
+1. **Classify attachments.** A vertex outside `H` with a neighbour in `H`
+   is a leaf, a hat or a large attachment. A hat has exactly two
+   neighbours in `H`, and they are adjacent. The parity of routes along
+   `H` from the hats splits the leaves, and also the large attachments,
+   into an even and an odd class. No hat is adjacent to an odd large
+   attachment.
+2. **Clique join.** Delete `H` and add every edge between the hats and the
+   odd large attachments. The large attachments already form a clique.
+   Routes along the deleted hole certify the parity of exterior induced
+   paths with interior in `M` and the leaves: even between a hat and an
+   odd large attachment; odd between nonadjacent hats, and between a hat
+   and a nonadjacent even large attachment. These parities show that the
+   joined graph is even-hole-free
+   ([ExteriorJoin](EvenHoleFreeGraphs/Hole/ExteriorJoin.lean)).
+3. **Two markers.** Only then add adjacent markers `p` and `q`. Marker `p`
+   sees the hats, the even leaves and all large attachments; `q` sees the
+   odd leaves and all large attachments. The completed graph `J` is
+   even-hole-free, has fewer vertices than `G`, and the antineighbourhood
+   of `pq` in `J` is exactly `M`
+   ([Completion](EvenHoleFreeGraphs/Hole/Completion.lean),
+   [GoodFamily](EvenHoleFreeGraphs/Hole/GoodFamily.lean)).
+4. **Pivot and claw.** Smaller-order protection of `pq` gives vertices of
+   `M` bisimplicial in `J`. Among them choose a pivot `f` with fewest hat
+   neighbours, breaking ties by inclusion-minimal closed neighbourhood in
+   `G`. The five-wheel descent argument then excludes a five-wheel centred
+   at `f` in `G`. Since `f` is not bisimplicial in `G`, there is a claw at
+   `f` in `G`. Edges at `f` are the same in `G` and `J`, and `J` has no
+   claw at `f`, so two leaves of the claw must be a pair newly joined in
+   step 2: a hat `y` and an odd large attachment `k`. The attachment
+   geometry puts the third leaf `b` in `M`
+   ([MinimumHatPivot](EvenHoleFreeGraphs/Hole/MinimumHatPivot.lean)).
+5. **Restriction and descent.** The claw supplies the data for this step.
+   The joined pair `yk` is an edge of `J`, and `b` misses both ends. Take
+   the component of the antineighbourhood of `yk` in `J` that contains
+   `b`, and let `T` be its set of vertices in `M`. The boundary argument
+   selects an end `a` of `yk`. Restrict `J` to `T` together with all
+   vertices outside the antineighbourhood of `pa`, so that the
+   antineighbourhood of `pa` becomes exactly `T`. The restriction is still
+   strictly smaller than `G`, so smaller-order protection applies. It
+   gives a vertex of `T` bisimplicial in the restriction, and restoration
+   anchored at `f` makes it bisimplicial in `J`. Every hat neighbour of a
+   vertex of `T` is a hat neighbour of `f`, while `y` sees `f` but no
+   vertex of `T`. The new vertex therefore has strictly fewer hat
+   neighbours than `f`, a contradiction
+   ([Finish](EvenHoleFreeGraphs/Hole/Finish.lean)).
+
+### Edge step
+
+Let `xy` be the protecting edge and `M` its antineighbourhood, and suppose
+that no vertex of `M` is bisimplicial in `G`. The support of an attachment
+is its set of neighbours in `M`. An exclusive side consists of the
+attachments that see one end of `xy` but not the other.
+
+Suppose that the side at `x` is not a clique. Call a member nonuniversal
+if it misses another member of that side, and let `U` be the union of the
+supports of the nonuniversal members. Each attachment exclusive to `y` is
+either complete to `U` (plus) or anticomplete to `U` (minus). There are two
+separate reductions
+([NoncliqueSide](EvenHoleFreeGraphs/Edge/NoncliqueSide.lean)).
+
+- **Some opposite attachment is minus: marker replacement.** Its support
+  meets a component `T` of the graph induced on `M` after removal of the
+  gate set (the vertices of `M` outside `U` that are complete to `U`).
+  This component is disjoint from and anticomplete to `U`. Retain `T`, all
+  its neighbours and `y`. Choose `u` in `U` and introduce one marker `r`,
+  adjacent precisely to the retained vertices that see `x` or `u` in `G`.
+  Parity certificates using omitted vertices and paths show that the
+  replacement graph is even-hole-free. It is strictly smaller than `G`,
+  and the antineighbourhood of the new protecting edge `ry` is exactly `T`
+  ([ProtectorReplacement](EvenHoleFreeGraphs/Edge/ProtectorReplacement.lean)).
+- **All opposite attachments are plus: protect an existing edge.** No
+  marker is added. Choose a nonuniversal attachment `a` and a vertex `u`
+  in its support, so that `au` is already an edge of `G`. Let `T` be the
+  set of vertices of `M` other than `u` that miss `u`. It is nonempty
+  because no vertex of `M` is adjacent to all the others. In this case `U`
+  is a clique, so `T` is disjoint from `U` and also misses `a`. Every
+  vertex outside `T` with a neighbour in `T` is in `{a,u}` or sees `a` or
+  `u`. Retain `a`, `u`, `T` and all neighbours of `T`. This omits `x`, and
+  the antineighbourhood of `au` in the smaller graph is exactly `T`
+  ([AllPlusCompression](EvenHoleFreeGraphs/Edge/AllPlusCompression.lean)).
+
+In both cases smaller-order protection gives a vertex of `T` bisimplicial
+in the smaller graph. Its whole neighbourhood in `G` was retained, and
+adjacency between retained original vertices is unchanged. Restricting the
+smaller graph's two-clique cover to the original neighbours therefore
+shows that the witness is bisimplicial in `G`, a contradiction. Hence the
+side at `x` is a clique, and by symmetry so is the side at `y`.
+
+It remains to show that the common attachments form a clique, then use a
+maximal unoriented support, a clique separator and parity-preserving
+shortening. The final smaller-order witness again lifts to `G`
+([Finish](EvenHoleFreeGraphs/Edge/Finish.lean)).
 
 Detailed lemma correspondence is in the generated manuscript index,
 `paper/LEAN_CORRESPONDENCE.md`.
