@@ -3,12 +3,24 @@
 version: "v0.4"
 project:
   name: "Even-hole-free graphs always had bisimplicial vertices"
-  description: |-
-    A new, self-contained proof and Lean 4 formalization of both assertions of Theorem 1.2 of Addario-Berry, Chudnovsky, Havet, Reed and Seymour (2008). The original proof of the hole assertion was acknowledged to be defective in a 2020 corrigendum. Chudnovsky and Seymour subsequently established the clique assertion in 2023 using decomposition machinery.
-
-    We establish the hole assertion and reprove the clique assertion within a single simultaneous induction, without assuming the 2023 theorem or using its decomposition machinery. Specifically, in every finite simple even-hole-free graph, the antineighbourhood of any non-dominating hole or non-dominating clique of size at most two contains a vertex bisimplicial in the original graph. The empty-clique case gives Reed's conjecture for nonempty graphs.
-
-    The proof develops local structural reductions, parity-certified graph constructions, neighbourhood restoration and extremal descent. All five principal formal statements are independently specified in the Challenge and verified against the production proof using Comparator.
+  description: >-
+    A new, self-contained proof and Lean 4 formalization of both
+    assertions of Theorem 1.2 of Addario-Berry, Chudnovsky, Havet, Reed
+    and Seymour (2008). The original proof of the hole assertion was
+    acknowledged to be defective in a 2020 corrigendum. Chudnovsky and
+    Seymour subsequently established the clique assertion in 2023 using
+    decomposition machinery. We establish the hole assertion and reprove
+    the clique assertion within a single simultaneous induction, without
+    assuming the 2023 theorem or using its decomposition machinery.
+    Specifically, in every finite simple even-hole-free graph, the
+    antineighbourhood of any non-dominating hole or non-dominating clique
+    of size at most two contains a vertex bisimplicial in the original
+    graph. The empty-clique case gives Reed's conjecture for nonempty
+    graphs. The proof develops local structural reductions,
+    parity-certified graph constructions, neighbourhood restoration and
+    extremal descent. All five principal formal statements are
+    independently specified in the Challenge and verified against the
+    production proof using Comparator.
   authors: ["D.S. McNeil"]
   responsible_maintainers: ["D.S. McNeil"]
   # Licence of the Lean development and of the code-only snapshot.
