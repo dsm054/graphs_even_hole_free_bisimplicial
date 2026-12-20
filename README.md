@@ -63,7 +63,13 @@ hole assertion at the current order. Strong induction completes the proof.
 ### Hole step
 
 Let `H` be the protecting hole and `M` its antineighbourhood, and suppose
-that no vertex of `M` is bisimplicial in `G`.
+that `M` is nonempty but no vertex of `M` is bisimplicial in `G`.
+
+Preliminary counterexample reductions establish that `M` is connected,
+every attachment has a neighbour in `M`, and hats exist. All hats have
+the same base edge on `H`, which permits a common rim normalization
+([CounterexampleData](EvenHoleFreeGraphs/Hole/CounterexampleData.lean),
+[HatRim](EvenHoleFreeGraphs/Hole/HatRim.lean)).
 
 1. **Classify attachments.** A vertex outside `H` with a neighbour in `H`
    is a leaf, a hat or a large attachment. A hat has exactly two
@@ -116,9 +122,13 @@ that no vertex of `M` is bisimplicial in `G`.
 ### Edge step
 
 Let `xy` be the protecting edge and `M` its antineighbourhood, and suppose
-that no vertex of `M` is bisimplicial in `G`. The support of an attachment
-is its set of neighbours in `M`. An exclusive side consists of the
-attachments that see one end of `xy` but not the other.
+that `M` is nonempty but no vertex of `M` is bisimplicial in `G`. The
+support of an attachment is its set of neighbours in `M`. An exclusive
+side consists of the attachments that see one end of `xy` but not the
+other. Preliminary counterexample reductions establish that `M` is
+connected, every attachment has a nonempty proper support in `M`, and
+both exclusive sides are nonempty
+([CounterexampleData](EvenHoleFreeGraphs/Edge/CounterexampleData.lean)).
 
 Suppose that the side at `x` is not a clique. Call a member nonuniversal
 if it misses another member of that side, and let `U` be the union of the
@@ -155,15 +165,58 @@ smaller graph's two-clique cover to the original neighbours therefore
 shows that the witness is bisimplicial in `G`, a contradiction. Hence the
 side at `x` is a clique, and by symmetry so is the side at `y`.
 
-Next, show that the common attachments form a clique. Among those with
-no neighbour on either exclusive side, choose `c` with inclusion-maximal
-support. In `G − c`, smaller-order protection of `xy` gives a bisimplicial
+Next, show that the common attachments form a clique. A hypothetical
+nonadjacent pair of common attachments yields a neutral support pair
+`s,t` that dominates `M`. Both exclusive support unions are then complete
+to `s,t`. Taking a component of the residual missed by `s` gives a
+nonempty region protected by an existing edge between `s` and its common
+attachment. The boundary conditions permit smaller-order protection
+and restoration, giving a contradiction
+([CommonClique](EvenHoleFreeGraphs/Edge/CommonClique.lean)).
+
+There exists a common attachment with no neighbour on either exclusive
+side. Among such attachments choose `c` with inclusion-maximal support.
+In `G − c`, smaller-order protection of `xy` gives a bisimplicial
 vertex `m` in `M`. It must see `c` in `G`, since otherwise it would remain
 bisimplicial in `G`. Thus `m` lies in the support of `c`
 ([NeutralSplit](EvenHoleFreeGraphs/Edge/NeutralSplit.lean)).
-Use `c` and `m` to construct a clique separator, then apply parity-preserving
-shortening. The final smaller-order witness again lifts to `G`
-([Finish](EvenHoleFreeGraphs/Edge/Finish.lean)).
+
+Use `c` and `m` to construct a clique separator in the graph induced
+by the residual and the two exclusive attachment families. The separator
+consists of the support of `c` and a two-sided boundary `T`
+([NeutralCut](EvenHoleFreeGraphs/Edge/NeutralCut.lean)).
+
+Choose a covering vertex `p` in `T` before selecting the retained side.
+The covering property ensures that every residual vertex outside the
+separator having neighbours both in `T` and among the common attachments
+is adjacent to `p`. A residual vertex outside the closed neighbourhood
+of `p` determines which side to retain.
+
+Retain that side, the separator, the common attachments contacting the
+retained residual, and the corresponding original protector endpoint,
+say `y`. Join `T` to the retained common attachments and `y`, creating
+the new protecting edge `py`. Parity certificates using omitted vertices
+and paths establish that this strictly smaller graph is even-hole-free.
+
+Smaller-order protection of `py` supplies a bisimplicial witness in the
+retained side belonging to `M`. Every original neighbour of the witness
+is retained. Moreover, because the witness misses both `p` and `y`, the
+covering property prevents its original neighbourhood from meeting both
+join classes. Consequently no added edge changes adjacency within its
+original neighbourhood, and its two-clique cover transfers to `G`, a
+contradiction
+([Finish](EvenHoleFreeGraphs/Edge/Finish.lean),
+[JoinRestriction](EvenHoleFreeGraphs/Induction/JoinRestriction.lean)).
+
+### Singleton and empty protectors
+
+Singleton protection either reduces directly to edge protection or
+applies smaller-order induction to the antineighbourhood of the
+singleton, restoring a clique of neighbours complete to that
+antineighbourhood. Empty-clique protection follows from singleton
+protection unless the graph is complete, when any vertex is
+bisimplicial
+([Finish](EvenHoleFreeGraphs/Induction/Finish.lean)).
 
 Detailed lemma correspondence is in the generated manuscript index,
 `paper/LEAN_CORRESPONDENCE.md`.
@@ -252,6 +305,8 @@ bash paper/build.sh
 This builds `paper/main.pdf`, including the figure PDFs. It needs `rsvg-convert`
 (Debian/Ubuntu: `librsvg2-bin`) and `latexmk`; Inkscape is optional and enables
 the label layout check. See [paper/README.md](paper/README.md).
+
+### Scope of verification
 
 The Comparator and kernel audits exercise the production proof, not the
 manuscript. The permitted axioms are propext, Quot.sound and Classical.choice.
