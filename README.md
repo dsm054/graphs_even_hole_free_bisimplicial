@@ -1,5 +1,7 @@
 # Even-hole-free graphs always had bisimplicial vertices
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000093.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000093)
+
 > **Palomar submission:** the Palomar submission is a code-only snapshot
 > and does not include the paper. For technical reasons the `paper/`
 > directory is kept out of that submission. This README is kept unified
